@@ -117,7 +117,8 @@ function Body({ room }: { room: YRoom; config: MeshConfig }) {
 
   const fireIn = (sec: number) => {
     room.doc.getMap<Trigger>("trigger").set("current", {
-      fireAtMs: clock.meshNow() + sec * 1000,
+      // meshNow() is a median of the peers' clocks, so it can land on half a ms.
+      fireAtMs: Math.round(clock.meshNow()) + sec * 1000,
       id: crypto.randomUUID(),
     });
   };
